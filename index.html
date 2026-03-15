@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Typing Game - WPM Calculator</title>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+		<main class="game-container">
+			<header>
+				<h1>Typing Test</h1>
+				<div class="best-score">
+					Meilleur Score: <span id="high-score">0</span> WPM
+				</div>
+			</header>
+
+			<section id="setup-screen" class="screen active">
+				<div class="difficulty-selector">
+					<button class="btn-diff active" data-level="easy">Easy</button>
+					<button class="btn-diff" data-level="medium">Medium</button>
+					<button class="btn-diff" data-level="hard">Hard</button>
+				</div>
+				<button id="start-btn" class="btn-main">Start Typing Test</button>
+			</section>
+
+			<section id="game-screen" class="screen">
+				<div class="stats-bar">
+					<div class="stat-item">Temps: <span id="timer">60</span>s</div>
+					<div class="stat-item">WPM: <span id="current-wpm">0</span></div>
+					<div class="stat-item">
+						Précision: <span id="current-accuracy">0</span>%
+					</div>
+				</div>
+				<div id="word-display" class="word-box"></div>
+				<input
+					type="text"
+					id="word-input"
+					autocomplete="off"
+					autofocus
+					placeholder="Tapez ici..."
+				/>
+			</section>
+
+			<section id="result-screen" class="screen">
+				<h2>Résultats</h2>
+				<div class="final-stats">
+					<p>Mots par minute (WPM): <span id="final-wpm">0</span></p>
+					<p>Précision: <span id="final-accuracy">0</span>%</p>
+					<div id="ratio-display">
+						<span class="correct-count">0</span> corrects /
+						<span class="wrong-count">0</span> erreurs
+					</div>
+				</div>
+				<button id="retry-btn" class="btn-main">Go Again</button>
+			</section>
+		</main>
+		<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+		<script src="script.js"></script>
+	</body>
+</html>
